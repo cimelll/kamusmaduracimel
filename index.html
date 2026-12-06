@@ -16,7 +16,8 @@ button{cursor:pointer}
 #loading{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#393451 0,transparent 38%),radial-gradient(circle at 80% 80%,#263c50 0,transparent 42%),#10121d;z-index:99;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:.45s;overflow:hidden}
 #loading.hide{opacity:0;visibility:hidden}
 .load-card{position:relative;width:min(330px,86vw);padding:30px 22px 25px;text-align:center;border:1px solid #ffffff24;border-radius:25px;background:linear-gradient(145deg,#ffffff14,#ffffff06);box-shadow:0 24px 70px #0007;backdrop-filter:blur(18px);animation:loadFloat 2.4s ease-in-out infinite}
-.load-mark{width:52px;height:52px;margin:0 auto 17px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,#d9cafa,#9381c8);color:#201a31;font:700 25px 'Playfair Display';box-shadow:0 8px 28px #c7b7ed55}
+.load-mark{width:82px;height:82px;margin:0 auto 17px;border-radius:20px;overflow:hidden;background:#39236d;box-shadow:0 8px 28px #c7b7ed55}
+.load-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .loadbrand{font:700 clamp(17px,4.5vw,22px) 'Playfair Display';letter-spacing:.5px;color:#f5f0ff;text-align:center;line-height:1.3;padding:0 4px;overflow-wrap:anywhere}
 .load-sub{margin-top:8px;color:#b7b1ca;font-size:10px;letter-spacing:2.4px}
 .load-dots{display:flex;justify-content:center;gap:6px;margin-top:17px}
@@ -93,7 +94,19 @@ footer b{color:var(--accent)}
 </style>
 </head>
 <body>
-<div id="loading"><div class="load-card"><div class="load-mark">M</div><div class="loadbrand">Kamus Madura by Amel</div><div class="load-sub">BASA MADHURÂ · A–Z</div><div class="loaderbar"></div><div class="load-dots"><i></i><i></i><i></i></div></div></div>
+
+<div id="loading">
+  <div class="load-card">
+    <div class="load-mark">
+      <img src="https://i.ibb.co/27ZwfRy2/Beauty-Plus-20261206064739598-save.jpg" alt="Logo Kamus Madura">
+    </div>
+    <div class="loadbrand">Kamus Madura by Amel</div>
+    <div class="load-sub">BASA MADHURÂ · A–Z</div>
+    <div class="loaderbar"></div>
+    <div class="load-dots"><i></i><i></i><i></i></div>
+  </div>
+</div>
+
 <header><div class="brand">Kamus Madura by Amel<span>.</span></div><div class="header-right">BASA MADHURÂ</div></header>
 <main>
 <section class="hero"><div class="eyebrow">LANGUAGE · CULTURE · KNOWLEDGE</div><h1>Kamus <span>Madhurâ</span></h1><p>Ruang belajar Bahasa Madura. Jelajahi kosakata Indonesia A–Z dengan padanan Madura manual dan variasi tutur.</p></section>
@@ -105,6 +118,7 @@ footer b{color:var(--accent)}
 <button onclick="showPage('certificate',this)">Sertifikat</button>
 <button onclick="showPage('about',this)">Tentang</button>
 </div>
+
 <section class="page active" id="dictionary">
 <div class="heading"><h2>Jelajahi Kosakata</h2><span>A — Z</span></div>
 <div class="search glass"><span style="color:var(--accent)">⌕</span><input id="search" placeholder="Cari kata..." autocomplete="off"></div>
@@ -113,12 +127,14 @@ footer b{color:var(--accent)}
 <div class="words" id="words"></div>
 <div class="detail glass" id="detail"><button class="close" onclick="closeDetail()">Tutup</button><h2 id="dword"></h2><p><label>Arti Indonesia</label></p><p id="dmeaning"></p><p><label>Padanan Bahasa Madura</label></p><p id="dmadura" style="color:var(--text);font-size:17px;font-weight:700"></p><p id="dvariasi" class="status"></p><button class="action primary" id="wordTranslateBtn" onclick="translateSelectedWord()">Terjemahkan di Translator</button><p id="wordTranslateStatus" class="status">Padanan manual ditampilkan jika tersedia. Hasil Google adalah terjemahan mesin.</p></div>
 </section>
+
 <section class="page" id="phrases">
 <div class="heading"><h2>Kalimat Sehari-hari</h2><span>Ungkapan & percakapan</span></div>
 <div class="search glass"><span style="color:var(--accent)">⌕</span><input id="phraseSearch" placeholder="Cari kalimat, misalnya selamat pagi..." autocomplete="off"></div>
 <p class="status" style="margin:0 0 13px">Pilih kartu untuk memasukkan kalimat Indonesia ke Translator. Bentuk tutur dapat berbeda menurut daerah dan tingkat kesopanan.</p>
 <div class="phrase-grid" id="phraseGrid"></div>
 </section>
+
 <section class="page" id="numbers">
 <div class="heading"><h2>Angka Bahasa Madura</h2><span>1–100 + ribuan</span></div>
 <div class="search glass"><span style="color:var(--accent)">⌕</span><input id="numberSearch" placeholder="Cari angka atau tulisan..." inputmode="numeric" autocomplete="off"></div>
@@ -126,6 +142,7 @@ footer b{color:var(--accent)}
 <p class="status" style="margin:0 0 13px">Ejaan mengikuti salah satu bentuk umum dalam sumber pembelajaran; beberapa angka memiliki variasi penulisan atau penyebutan.</p>
 <div class="number-grid" id="numberGrid"></div>
 </section>
+
 <section class="page" id="translator">
 <div class="heading"><h2>Terjemahkan Bahasa</h2><span>Indonesia ↔ Madura</span></div>
 <div class="translator glass">
@@ -141,26 +158,55 @@ footer b{color:var(--accent)}
 <p class="status" id="status">Terjemahan diproses melalui layanan Google Translate. Perlu koneksi internet.</p>
 </div>
 </section>
+
 <section class="page" id="certificate">
- <div class="heading"><h2>Sertifikat</h2><span>Sertifikat digital 3:4</span></div>
- <div class="certificate-panel glass">
-  <div class="cert-intro"><div class="cert-icon">✦</div><h3>Sertifikat Apresiasi</h3><p>Masukkan nama kamu untuk membuat sertifikat digital dari Kamus Madura by Amel.</p></div>
-  <label class="cert-label" for="certName">Nama lengkap</label>
-  <input id="certName" class="cert-input" type="text" maxlength="40" placeholder="Masukkan nama kamu..." autocomplete="name">
-  <button class="action primary cert-generate" onclick="generateCertificate()">✦ Buat Sertifikat</button>
-  <p class="status" id="certStatus">Sertifikat ini merupakan apresiasi digital, bukan dokumen resmi atau bukti kelulusan.</p>
-  <div class="cert-preview-wrap" id="certPreviewWrap"><canvas id="certificateCanvas" width="1200" height="1600" aria-label="Pratinjau sertifikat digital"></canvas></div>
-  <button class="action primary cert-download" id="certDownload" onclick="downloadCertificate()" disabled>↓ Unduh Sertifikat PNG</button>
- </div>
+<div class="heading"><h2>Sertifikat</h2><span>Sertifikat digital 3:2</span></div>
+<div class="certificate-panel glass">
+<div class="cert-intro"><div class="cert-icon">✦</div><h3>Sertifikat Apresiasi</h3><p>Masukkan nama kamu untuk membuat sertifikat digital dari Kamus Madura by Amel.</p></div>
+<label class="cert-label" for="certName">Nama lengkap</label>
+<input id="certName" class="cert-input" type="text" maxlength="40" placeholder="Masukkan nama kamu..." autocomplete="name">
+<button class="action primary cert-generate" onclick="generateCertificate()">✦ Buat Sertifikat</button>
+<p class="status" id="certStatus">Sertifikat ini merupakan apresiasi digital, bukan dokumen resmi atau bukti kelulusan.</p>
+<div class="cert-preview-wrap" id="certPreviewWrap"><canvas id="certificateCanvas" width="1800" height="1200" aria-label="Pratinjau sertifikat digital"></canvas></div>
+<button class="action primary cert-download" id="certDownload" onclick="downloadCertificate()" disabled>↓ Unduh Sertifikat PNG</button>
+</div>
 </section>
+
 <section class="page" id="about"><div class="about glass"><h2>Tentang Kamus Madura by Amel</h2><p>Kamus Madura by Amel adalah proyek kamus digital untuk mengenal Bahasa Madura. Bahasa Madura memiliki variasi dialek dan tingkatan tutur, sehingga hasil terjemahan mesin dapat perlu diperiksa kembali oleh penutur asli.</p><br><p>Versi 2.2 · Kamus, Kalimat Harian, Angka, Translator & Sertifikat</p></div></section>
 </main>
 <footer>© 2026 <b>KAMUS MADURA BY AMEL</b> · ALL RIGHTS RESERVED</footer>
+
 <script>
 /* Daftar kosakata awal. Tambahkan entri dengan format [huruf, kata, arti]. */
 const data=[
-["A","Abadi","Kekal; tidak berakhir"],["A","Abai","Tidak memperhatikan"],["A","Abang","Kakak laki-laki"],["A","Abjad","Susunan huruf"],["A","Abu","Sisa pembakaran"],["A","Acara","Kegiatan atau peristiwa"],["A","Ada","Tersedia atau hadir"],["A","Adab","Tata krama"],["A","Adalah","Merupakan"],["A","Adat","Kebiasaan turun-temurun"],["A","Adik","Saudara lebih muda"],["A","Adil","Tidak memihak"],["A","Agak","Sedikit; kira-kira"],["A","Agama","Kepercayaan kepada Tuhan"],["A","Agar","Supaya"],["A","Air","Cairan untuk minum"],["A","Ajak","Meminta seseorang ikut"],["A","Ajar","Memberi pelajaran"],["A","Akal","Pikiran atau kecerdasan"],["A","Akhir","Bagian paling belakang"],["A","Aku","Kata ganti orang pertama"],["A","Akurat","Tepat dan benar"],["A","Alam","Dunia dan segala isinya"],["A","Alamat","Tempat tinggal atau tujuan"],["A","Alasan","Sebab atau keterangan"],["A","Alat","Benda untuk melakukan sesuatu"],["A","Aman","Bebas dari bahaya"],["A","Ambil","Memegang atau membawa sesuatu"],["A","Anak","Keturunan"],["A","Andai","Seandainya"],["A","Aneh","Tidak biasa"],["A","Angin","Udara yang bergerak"],["A","Angka","Lambang bilangan"],["A","Angkat","Mengangkat sesuatu"],["A","Antara","Di tengah dua hal"],["A","Apa","Kata untuk menanyakan sesuatu"],["A","Apakah","Kata untuk pertanyaan"],["A","Api","Panas dan cahaya pembakaran"],["A","Arti","Makna suatu kata"],["A","Asal","Tempat atau sebab mula"],["A","Asli","Bukan tiruan"],["A","Atap","Penutup bagian atas rumah"],["A","Atas","Bagian lebih tinggi"],["A","Atau","Kata penghubung pilihan"],["A","Ayah","Orang tua laki-laki"],["A","Ayam","Jenis unggas"],["B","Baca","Melihat dan memahami tulisan"],["B","Badan","Tubuh"],["B","Bagaimana","Kata tanya cara"],["B","Bagian","Salah satu unsur"],["B","Bahagia","Senang dan tenteram"],["B","Bahasa","Sistem komunikasi"],["B","Baik","Bagus atau tidak jahat"],["B","Baju","Pakaian"],["B","Bakar","Membuat sesuatu terbakar"],["B","Balas","Menjawab atau membalas"],["B","Banyak","Jumlah besar"],["B","Bapak","Orang tua laki-laki"],["B","Barat","Arah matahari terbenam"],["B","Barang","Benda"],["B","Baru","Belum lama"],["B","Basah","Mengandung air"],["B","Batas","Garis pemisah"],["B","Batu","Benda keras dari bumi"],["B","Bawah","Bagian lebih rendah"],["B","Bayar","Memberi uang sebagai pembayaran"],["B","Bebas","Tidak terikat"],["B","Belajar","Memperoleh pengetahuan"],["B","Belakang","Bagian yang tertinggal"],["B","Belanja","Membeli kebutuhan"],["B","Belum","Tidak terjadi sampai sekarang"],["B","Benar","Sesuai kenyataan"],["B","Benda","Segala sesuatu yang berwujud"],["B","Bentuk","Rupa atau wujud"],["B","Berani","Tidak takut"],["B","Berangkat","Mulai pergi"],["B","Berapa","Kata tanya jumlah"],["B","Berbeda","Tidak sama"],["B","Berhasil","Mencapai tujuan"],["B","Berhenti","Tidak bergerak lagi"],["B","Berjalan","Melangkah"],["B","Bermain","Melakukan permainan"],["B","Bersama","Tidak sendiri"],["B","Bertemu","Berjumpa"],["B","Besar","Berukuran lebih dari biasa"],["B","Besok","Hari setelah hari ini"],["B","Betul","Benar"],["B","Bicara","Mengucapkan kata"],["B","Bintang","Benda langit bercahaya"],["B","Biru","Warna langit cerah"],["B","Bisa","Mampu"],["B","Boleh","Diizinkan"],["B","Buah","Hasil tanaman"],["B","Buat","Membikin"],["B","Buka","Membuat sesuatu terbuka"],["B","Bulan","Satelit bumi atau nama waktu"],["B","Bumi","Planet tempat manusia tinggal"],["B","Bunga","Bagian tumbuhan"],["B","Burung","Hewan bersayap"],["C","Cabai","Bahan makanan pedas"],["C","Cabang","Bagian yang bercabang"],["C","Cabut","Menarik keluar"],["C","Cahaya","Sinar"],["C","Cair","Tidak padat"],["C","Campur","Menggabungkan beberapa bahan"],["C","Cantik","Indah dipandang"],["C","Cara","Jalan atau metode"],["C","Cari","Berusaha menemukan"],["C","Cat","Bahan pewarna"],["C","Cepat","Tidak lambat"],["C","Cerita","Kisah"],["C","Cerdas","Pandai"],["C","Cinta","Rasa kasih"],["C","Cuci","Membersihkan dengan air"],["D","Dada","Bagian depan tubuh"],["D","Dahulu","Waktu lampau"],["D","Dalam","Bagian interior"],["D","Damai","Tidak ada pertengkaran"],["D","Dan","Kata penghubung"],["D","Dapat","Mampu atau menerima"],["D","Darah","Cairan dalam tubuh"],["D","Datang","Tiba di tempat"],["D","Daun","Bagian tumbuhan"],["D","Dekat","Tidak jauh"],["D","Dengar","Menangkap suara"],["D","Dengan","Bersama atau memakai"],["D","Depan","Bagian muka"],["D","Desa","Wilayah permukiman"],["D","Diam","Tidak berbicara"],["D","Dingin","Bersuhu rendah"],["D","Duduk","Posisi tubuh bertumpu"],["D","Dunia","Bumi atau alam kehidupan"],["E","Eja","Menyebut huruf"],["E","Ejaan","Aturan penulisan"],["E","Ejek","Mengolok-olok"],["E","Ekonomi","Ilmu pengelolaan kebutuhan"],["E","Elok","Indah"],["E","Emas","Logam berharga"],["E","Emosi","Perasaan"],["E","Empat","Angka 4"],["E","Enak","Sedap"],["E","Entah","Tidak tahu"],["E","Erat","Kuat ikatannya"],["F","Fakta","Kenyataan"],["F","Fajar","Waktu menjelang pagi"],["F","Famili","Keluarga"],["F","Fantasi","Khayalan"],["F","Fase","Tahap"],["F","Februari","Bulan kedua"],["F","Fisik","Berkaitan dengan tubuh"],["F","Foto","Gambar hasil pemotretan"],["F","Fokus","Pusat perhatian"],["G","Gadis","Anak perempuan"],["G","Gagal","Tidak berhasil"],["G","Gajah","Hewan besar berbelalai"],["G","Gambar","Lukisan atau ilustrasi"],["G","Gampang","Mudah"],["G","Ganggu","Mengusik"],["G","Ganti","Mengubah dengan yang lain"],["G","Garam","Bumbu asin"],["G","Garis","Coretan memanjang"],["G","Gaya","Cara atau penampilan"],["G","Gelap","Tidak terang"],["G","Gembira","Senang"],["G","Gerak","Perpindahan posisi"],["G","Gigi","Bagian keras dalam mulut"],["G","Goreng","Memasak dalam minyak"],["G","Gunung","Bukit yang sangat tinggi"],["G","Guru","Orang yang mengajar"],["H","Hadiah","Pemberian"],["H","Hadir","Datang"],["H","Hafal","Ingat di luar kepala"],["H","Hak","Sesuatu yang menjadi milik"],["H","Hal","Perkara atau urusan"],["H","Hampir","Nyaris"],["H","Hangat","Agak panas"],["H","Hanya","Cuma"],["H","Harapan","Keinginan yang ingin tercapai"],["H","Harga","Nilai uang suatu barang"],["H","Hari","Masa 24 jam"],["H","Harum","Wangi"],["H","Harus","Wajib"],["H","Hati","Organ tubuh atau perasaan"],["H","Hebat","Luar biasa"],["H","Hidup","Bernyawa"],["H","Hijau","Warna daun"],["H","Hilang","Tidak ada lagi"],["H","Hitam","Warna gelap"],["H","Hujan","Air turun dari langit"],["H","Huruf","Lambang bunyi bahasa"],["I","Ibu","Orang tua perempuan"],["I","Ikan","Hewan air"],["I","Ikhlas","Tulus"],["I","Ikut","Turut serta"],["I","Ilmu","Pengetahuan"],["I","Indah","Elok dipandang"],["I","Ingat","Tidak lupa"],["I","Ini","Kata penunjuk dekat"],["I","Ingin","Mau"],["I","Inti","Bagian paling penting"],["I","Isi","Bagian dalam"],["I","Istirahat","Berhenti sejenak"],["J","Jadi","Menjadi atau kesimpulan"],["J","Jaga","Melindungi"],["J","Jahat","Tidak baik"],["J","Jalan","Tempat untuk lewat"],["J","Jangan","Kata larangan"],["J","Jarak","Ruang antara dua tempat"],["J","Jarang","Tidak sering"],["J","Jari","Bagian tangan"],["J","Jatuh","Turun ke bawah"],["J","Jauh","Tidak dekat"],["J","Jawab","Memberi jawaban"],["J","Jelas","Terang dan mudah dipahami"],["J","Jelek","Tidak bagus"],["J","Jemput","Mendatangi untuk membawa"],["J","Jenuh","Bosan"],["J","Jujur","Tidak berbohong"],["K","Kabar","Berita"],["K","Kaca","Bahan bening"],["K","Kaget","Terkejut"],["K","Kain","Bahan pakaian"],["K","Kakak","Saudara lebih tua"],["K","Kalah","Tidak menang"],["K","Kalau","Jika"],["K","Kamar","Ruang dalam rumah"],["K","Kamu","Kata ganti orang kedua"],["K","Kanan","Arah tangan kanan"],["K","Kantor","Tempat bekerja"],["K","Kapan","Kata tanya waktu"],["K","Karena","Kata penghubung sebab"],["K","Kasih","Memberi atau cinta"],["K","Kata","Satuan bahasa"],["K","Kawan","Teman"],["K","Kayu","Bagian batang pohon"],["K","Kecil","Tidak besar"],["K","Keluar","Bergerak ke luar"],["K","Kembali","Pulang atau balik"],["K","Kemarin","Hari sebelum hari ini"],["K","Kenal","Mengetahui seseorang"],["K","Kenapa","Mengapa"],["K","Keras","Tidak lunak"],["K","Kerja","Melakukan pekerjaan"],["K","Kering","Tidak basah"],["K","Kertas","Bahan untuk menulis"],["K","Kita","Kata ganti orang pertama jamak"],["K","Kucing","Hewan peliharaan"],["K","Kuat","Tidak mudah patah"],["L","Lagi","Sekali lagi"],["L","Lagu","Nyanyian"],["L","Lahir","Keluar dari kandungan"],["L","Lain","Berbeda"],["L","Laki-laki","Pria"],["L","Lama","Panjang waktunya"],["L","Langit","Ruang di atas bumi"],["L","Langkah","Gerakan kaki"],["L","Lapar","Ingin makan"],["L","Lari","Bergerak cepat dengan kaki"],["L","Laut","Perairan luas"],["L","Lebar","Tidak sempit"],["L","Lebih","Melebihi jumlah"],["L","Lembut","Tidak kasar"],["L","Lepas","Bebas dari ikatan"],["L","Lihat","Menggunakan mata"],["L","Lima","Angka 5"],["L","Lupa","Tidak ingat"],["M","Mahal","Berharga tinggi"],["M","Main","Melakukan permainan"],["M","Maju","Bergerak ke depan"],["M","Makan","Memasukkan makanan ke mulut"],["M","Malam","Waktu setelah petang"],["M","Malu","Merasa segan"],["M","Mampu","Sanggup"],["M","Mana","Kata tanya tempat"],["M","Manis","Rasa seperti gula"],["M","Manusia","Makhluk hidup berakal"],["M","Marah","Merasa tidak senang"],["M","Masa","Waktu atau zaman"],["M","Masak","Memasak atau matang"],["M","Masalah","Persoalan"],["M","Masih","Belum selesai atau tetap"],["M","Masuk","Bergerak ke dalam"],["M","Mata","Organ penglihatan"],["M","Matang","Sudah masak"],["M","Mati","Tidak hidup"],["M","Membaca","Melihat dan memahami tulisan"],["M","Membantu","Memberi pertolongan"],["M","Memilih","Menentukan pilihan"],["M","Menang","Mendapat kemenangan"],["M","Mencari","Berusaha menemukan"],["M","Menunggu","Berdiam sampai sesuatu datang"],["M","Merah","Warna darah"],["M","Mereka","Kata ganti orang ketiga jamak"],["M","Mimpi","Pengalaman saat tidur"],["M","Minum","Memasukkan cairan ke mulut"],["M","Mudah","Tidak sulit"],["M","Mungkin","Belum pasti"],["N","Nama","Sebutan seseorang"],["N","Namun","Akan tetapi"],["N","Nanti","Waktu yang akan datang"],["N","Nasib","Keadaan kehidupan"],["N","Nasihat","Petunjuk yang baik"],["N","Negara","Wilayah berdaulat"],["N","Nenek","Orang tua dari ayah atau ibu"],["N","Nilai","Angka atau harga"],["N","Niat","Maksud dalam hati"],["N","Nikah","Ikatan perkawinan"],["N","Nomor","Angka penanda"],["N","Normal","Sesuai keadaan umum"],["N","Nyaman","Enak dan tenteram"],["O","Obat","Bahan untuk mengatasi penyakit"],["O","Obrolan","Percakapan"],["O","Ojek","Kendaraan sewaan"],["O","Oleh-oleh","Buah tangan"],["O","Ombak","Gelombang air laut"],["O","Omong","Bicara"],["O","Orang","Manusia"],["O","Organ","Bagian tubuh"],["O","Otak","Organ untuk berpikir"],["P","Pagi","Waktu awal hari"],["P","Pahit","Rasa tidak manis"],["P","Pakai","Menggunakan sesuatu"],["P","Pakaian","Barang untuk menutup tubuh"],["P","Panas","Bersuhu tinggi"],["P","Panjang","Tidak pendek"],["P","Pantai","Tepi laut"],["P","Pasar","Tempat jual beli"],["P","Pasir","Butiran halus"],["P","Pasti","Sudah tentu"],["P","Patah","Putus atau rusak"],["P","Pedas","Rasa cabai"],["P","Pegang","Menggenggam"],["P","Pelan","Tidak cepat"],["P","Pelangi","Busur warna di langit"],["P","Penuh","Tidak kosong"],["P","Perasaan","Keadaan batin"],["P","Perempuan","Wanita"],["P","Pergi","Berangkat ke tempat lain"],["P","Pintar","Pandai"],["P","Pohon","Tumbuhan besar"],["P","Pulang","Kembali ke rumah"],["P","Putih","Warna kapas"],["Q","Qada","Ketetapan"],["Q","Qadar","Takdir"],["Q","Qari","Pembaca Al-Qur'an"],["Q","Qasidah","Nyanyian pujian"],["Q","Qiblat","Arah salat"],["Q","Qurban","Penyembelihan hewan ibadah"],["R","Rabu","Hari keempat dalam pekan kerja"],["R","Ragu","Tidak yakin"],["R","Raja","Pemimpin kerajaan"],["R","Rajin","Tekun"],["R","Rakyat","Masyarakat suatu negara"],["R","Ramah","Baik dan menyenangkan"],["R","Rambut","Bulu di kepala"],["R","Rasa","Indra pengecap atau perasaan"],["R","Rata","Tidak bergelombang"],["R","Rawat","Memelihara"],["R","Rebah","Berbaring"],["R","Rendah","Tidak tinggi"],["R","Rindu","Ingin bertemu"],["R","Ringan","Tidak berat"],["R","Rumah","Tempat tinggal"],["R","Rusa","Hewan bertanduk"],["S","Saat","Waktu"],["S","Sabar","Mampu menahan diri"],["S","Sakit","Tidak sehat"],["S","Salam","Ucapan hormat"],["S","Salah","Tidak benar"],["S","Sama","Serupa"],["S","Sampai","Tiba di tujuan"],["S","Sangat","Amat"],["S","Satu","Angka 1"],["S","Sayang","Kasih atau cinta"],["S","Saya","Kata ganti orang pertama"],["S","Sayur","Tumbuhan untuk makanan"],["S","Sedih","Merasa duka"],["S","Sedikit","Tidak banyak"],["S","Sekarang","Waktu saat ini"],["S","Sekolah","Tempat belajar"],["S","Selalu","Setiap waktu"],["S","Selamat","Terhindar dari bahaya"],["S","Semangat","Dorongan dalam diri"],["S","Semua","Seluruhnya"],["S","Sendiri","Tidak bersama orang lain"],["S","Senang","Gembira"],["S","Sepatu","Alas kaki"],["S","Sering","Kerap kali"],["S","Setelah","Sesudah"],["S","Siang","Waktu tengah hari"],["S","Simpan","Menaruh untuk nanti"],["S","Sini","Tempat dekat pembicara"],["S","Suara","Bunyi"],["S","Sudah","Telah selesai"],["S","Suka","Senang terhadap sesuatu"],["S","Sulit","Tidak mudah"],["T","Tahu","Mengerti atau makanan kedelai"],["T","Tahun","Masa dua belas bulan"],["T","Takut","Merasa gentar"],["T","Taman","Tempat tanaman"],["T","Tambah","Menjadikan lebih banyak"],["T","Tangan","Anggota tubuh untuk memegang"],["T","Tanpa","Tidak dengan"],["T","Tanya","Meminta keterangan"],["T","Tarik","Menghela ke arah sendiri"],["T","Tebal","Tidak tipis"],["T","Tegak","Berdiri lurus"],["T","Telah","Sudah"],["T","Teman","Kawan"],["T","Tempat","Lokasi"],["T","Tengah","Bagian di antara"],["T","Terang","Bercahaya"],["T","Terima","Mendapatkan sesuatu"],["T","Terus","Berlanjut"],["T","Tetap","Tidak berubah"],["T","Tidak","Kata penyangkalan"],["T","Tidur","Beristirahat dengan mata terpejam"],["T","Tiga","Angka 3"],["T","Tinggi","Jauh dari bawah"],["T","Tua","Sudah berumur"],["T","Tujuh","Angka 7"],["T","Tulang","Bagian rangka tubuh"],["T","Tumbuh","Menjadi besar"],["T","Tunggu","Menanti"],["T","Turun","Bergerak ke bawah"],["U","Uang","Alat pembayaran"],["U","Ubah","Menjadikan berbeda"],["U","Ucap","Mengeluarkan kata"],["U","Udara","Campuran gas di atmosfer"],["U","Ujung","Bagian paling akhir"],["U","Ukur","Menentukan ukuran"],["U","Ular","Hewan melata"],["U","Umum","Berlaku untuk banyak orang"],["U","Umur","Usia"],["U","Undang","Memanggil untuk datang"],["U","Unik","Memiliki ciri khas"],["U","Untung","Keadaan beruntung"],["U","Untuk","Ditujukan kepada"],["U","Usaha","Kegiatan atau upaya"],["U","Utama","Paling penting"],["V","Valid","Sah atau benar"],["V","Variasi","Bentuk yang berbeda-beda"],["V","Vegetasi","Kehidupan tumbuhan"],["V","Ventilasi","Jalan keluar masuk udara"],["V","Verbal","Berkaitan dengan kata-kata"],["V","Versi","Bentuk atau edisi"],["V","Video","Rekaman gambar bergerak"],["V","Virus","Agen penyebab infeksi"],["V","Vitamin","Zat gizi"],["W","Wadah","Tempat menaruh sesuatu"],["W","Wajah","Rupa muka"],["W","Wajar","Sesuai keadaan"],["W","Waktu","Masa atau saat"],["W","Wali","Orang yang mewakili"],["W","Warna","Rupa cahaya"],["W","Wangi","Harum"],["W","Wanita","Perempuan dewasa"],["W","Warga","Anggota masyarakat"],["W","Warisan","Peninggalan"],["W","Warung","Tempat berjualan"],["W","Waspada","Berhati-hati"],["W","Wilayah","Daerah"],["W","Wisata","Perjalanan rekreasi"],["X","Xenon","Unsur gas"],["X","Xilem","Jaringan pengangkut air tumbuhan"],["X","Xilofon","Alat musik pukul"],["Y","Yakin","Percaya sepenuhnya"],["Y","Yang","Kata penghubung atau penunjuk"],["Y","Yatim","Anak yang kehilangan ayah"],["Y","Yayasan","Badan hukum sosial"],["Y","Yodium","Unsur kimia"],["Y","Yuk","Kata ajakan"],["Z","Zakat","Kewajiban harta dalam Islam"],["Z","Zalim","Tidak adil"],["Z","Zaman","Masa atau waktu"],["Z","Zat","Bahan atau unsur"],["Z","Zebra","Hewan bergaris hitam putih"],["Z","Ziarah","Kunjungan ke tempat tertentu"],["Z","Zikir","Mengingat Tuhan"],["Z","Zona","Wilayah tertentu"]
+["A","Abadi","Kekal; tidak berakhir"],["A","Abai","Tidak memperhatikan"],["A","Abang","Kakak laki-laki"],["A","Abjad","Susunan huruf"],["A","Abu","Sisa pembakaran"],["A","Acara","Kegiatan atau peristiwa"],["A","Ada","Tersedia atau hadir"],["A","Adab","Tata krama"],["A","Adalah","Merupakan"],["A","Adat","Kebiasaan turun-temurun"],["A","Adik","Saudara lebih muda"],["A","Adil","Tidak memihak"],["A","Agak","Sedikit; kira-kira"],["A","Agama","Kepercayaan kepada Tuhan"],["A","Agar","Supaya"],["A","Air","Cairan untuk minum"],["A","Ajak","Meminta seseorang ikut"],["A","Ajar","Memberi pelajaran"],["A","Akal","Pikiran atau kecerdasan"],["A","Akhir","Bagian paling belakang"],["A","Aku","Kata ganti orang pertama"],["A","Akurat","Tepat dan benar"],["A","Alam","Dunia dan segala isinya"],["A","Alamat","Tempat tinggal atau tujuan"],["A","Alasan","Sebab atau keterangan"],["A","Alat","Benda untuk melakukan sesuatu"],["A","Aman","Bebas dari bahaya"],["A","Ambil","Memegang atau membawa sesuatu"],["A","Anak","Keturunan"],["A","Andai","Seandainya"],["A","Aneh","Tidak biasa"],["A","Angin","Udara yang bergerak"],["A","Angka","Lambang bilangan"],["A","Angkat","Mengangkat sesuatu"],["A","Antara","Di tengah dua hal"],["A","Apa","Kata untuk menanyakan sesuatu"],["A","Apakah","Kata untuk pertanyaan"],["A","Api","Panas dan cahaya pembakaran"],["A","Arti","Makna suatu kata"],["A","Asal","Tempat atau sebab mula"],["A","Asli","Bukan tiruan"],["A","Atap","Penutup bagian atas rumah"],["A","Atas","Bagian lebih tinggi"],["A","Atau","Kata penghubung pilihan"],["A","Ayah","Orang tua laki-laki"],["A","Ayam","Jenis unggas"],
+["B","Baca","Melihat dan memahami tulisan"],["B","Badan","Tubuh"],["B","Bagaimana","Kata tanya cara"],["B","Bagian","Salah satu unsur"],["B","Bahagia","Senang dan tenteram"],["B","Bahasa","Sistem komunikasi"],["B","Baik","Bagus atau tidak jahat"],["B","Baju","Pakaian"],["B","Bakar","Membuat sesuatu terbakar"],["B","Balas","Menjawab atau membalas"],["B","Banyak","Jumlah besar"],["B","Bapak","Orang tua laki-laki"],["B","Barat","Arah matahari terbenam"],["B","Barang","Benda"],["B","Baru","Belum lama"],["B","Basah","Mengandung air"],["B","Batas","Garis pemisah"],["B","Batu","Benda keras dari bumi"],["B","Bawah","Bagian lebih rendah"],["B","Bayar","Memberi uang sebagai pembayaran"],["B","Bebas","Tidak terikat"],["B","Belajar","Memperoleh pengetahuan"],["B","Belakang","Bagian yang tertinggal"],["B","Belanja","Membeli kebutuhan"],["B","Belum","Tidak terjadi sampai sekarang"],["B","Benar","Sesuai kenyataan"],["B","Benda","Segala sesuatu yang berwujud"],["B","Bentuk","Rupa atau wujud"],["B","Berani","Tidak takut"],["B","Berangkat","Mulai pergi"],["B","Berapa","Kata tanya jumlah"],["B","Berbeda","Tidak sama"],["B","Berhasil","Mencapai tujuan"],["B","Berhenti","Tidak bergerak lagi"],["B","Berjalan","Melangkah"],["B","Bermain","Melakukan permainan"],["B","Bersama","Tidak sendiri"],["B","Bertemu","Berjumpa"],["B","Besar","Berukuran lebih dari biasa"],["B","Besok","Hari setelah hari ini"],["B","Betul","Benar"],["B","Bicara","Mengucapkan kata"],["B","Bintang","Benda langit bercahaya"],["B","Biru","Warna langit cerah"],["B","Bisa","Mampu"],["B","Boleh","Diizinkan"],["B","Buah","Hasil tanaman"],["B","Buat","Membikin"],["B","Buka","Membuat sesuatu terbuka"],["B","Bulan","Satelit bumi atau nama waktu"],["B","Bumi","Planet tempat manusia tinggal"],["B","Bunga","Bagian tumbuhan"],["B","Burung","Hewan bersayap"],
+["C","Cabai","Bahan makanan pedas"],["C","Cabang","Bagian yang bercabang"],["C","Cabut","Menarik keluar"],["C","Cahaya","Sinar"],["C","Cair","Tidak padat"],["C","Campur","Menggabungkan beberapa bahan"],["C","Cantik","Indah dipandang"],["C","Cara","Jalan atau metode"],["C","Cari","Berusaha menemukan"],["C","Cat","Bahan pewarna"],["C","Cepat","Tidak lambat"],["C","Cerita","Kisah"],["C","Cerdas","Pandai"],["C","Cinta","Rasa kasih"],["C","Cuci","Membersihkan dengan air"],
+["D","Dada","Bagian depan tubuh"],["D","Dahulu","Waktu lampau"],["D","Dalam","Bagian interior"],["D","Damai","Tidak ada pertengkaran"],["D","Dan","Kata penghubung"],["D","Dapat","Mampu atau menerima"],["D","Darah","Cairan dalam tubuh"],["D","Datang","Tiba di tempat"],["D","Daun","Bagian tumbuhan"],["D","Dekat","Tidak jauh"],["D","Dengar","Menangkap suara"],["D","Dengan","Bersama atau memakai"],["D","Depan","Bagian muka"],["D","Desa","Wilayah permukiman"],["D","Diam","Tidak berbicara"],["D","Dingin","Bersuhu rendah"],["D","Duduk","Posisi tubuh bertumpu"],["D","Dunia","Bumi atau alam kehidupan"],
+["E","Eja","Menyebut huruf"],["E","Ejaan","Aturan penulisan"],["E","Ejek","Mengolok-olok"],["E","Ekonomi","Ilmu pengelolaan kebutuhan"],["E","Elok","Indah"],["E","Emas","Logam berharga"],["E","Emosi","Perasaan"],["E","Empat","Angka 4"],["E","Enak","Sedap"],["E","Entah","Tidak tahu"],["E","Erat","Kuat ikatannya"],
+["F","Fakta","Kenyataan"],["F","Fajar","Waktu menjelang pagi"],["F","Famili","Keluarga"],["F","Fantasi","Khayalan"],["F","Fase","Tahap"],["F","Februari","Bulan kedua"],["F","Fisik","Berkaitan dengan tubuh"],["F","Foto","Gambar hasil pemotretan"],["F","Fokus","Pusat perhatian"],
+["G","Gadis","Anak perempuan"],["G","Gagal","Tidak berhasil"],["G","Gajah","Hewan besar berbelalai"],["G","Gambar","Lukisan atau ilustrasi"],["G","Gampang","Mudah"],["G","Ganggu","Mengusik"],["G","Ganti","Mengubah dengan yang lain"],["G","Garam","Bumbu asin"],["G","Garis","Coretan memanjang"],["G","Gaya","Cara atau penampilan"],["G","Gelap","Tidak terang"],["G","Gembira","Senang"],["G","Gerak","Perpindahan posisi"],["G","Gigi","Bagian keras dalam mulut"],["G","Goreng","Memasak dalam minyak"],["G","Gunung","Bukit yang sangat tinggi"],["G","Guru","Orang yang mengajar"],
+["H","Hadiah","Pemberian"],["H","Hadir","Datang"],["H","Hafal","Ingat di luar kepala"],["H","Hak","Sesuatu yang menjadi milik"],["H","Hal","Perkara atau urusan"],["H","Hampir","Nyaris"],["H","Hangat","Agak panas"],["H","Hanya","Cuma"],["H","Harapan","Keinginan yang ingin tercapai"],["H","Harga","Nilai uang suatu barang"],["H","Hari","Masa 24 jam"],["H","Harum","Wangi"],["H","Harus","Wajib"],["H","Hati","Organ tubuh atau perasaan"],["H","Hebat","Luar biasa"],["H","Hidup","Bernyawa"],["H","Hijau","Warna daun"],["H","Hilang","Tidak ada lagi"],["H","Hitam","Warna gelap"],["H","Hujan","Air turun dari langit"],["H","Huruf","Lambang bunyi bahasa"],
+["I","Ibu","Orang tua perempuan"],["I","Ikan","Hewan air"],["I","Ikhlas","Tulus"],["I","Ikut","Turut serta"],["I","Ilmu","Pengetahuan"],["I","Indah","Elok dipandang"],["I","Ingat","Tidak lupa"],["I","Ini","Kata penunjuk dekat"],["I","Ingin","Mau"],["I","Inti","Bagian paling penting"],["I","Isi","Bagian dalam"],["I","Istirahat","Berhenti sejenak"],
+["J","Jadi","Menjadi atau kesimpulan"],["J","Jaga","Melindungi"],["J","Jahat","Tidak baik"],["J","Jalan","Tempat untuk lewat"],["J","Jangan","Kata larangan"],["J","Jarak","Ruang antara dua tempat"],["J","Jarang","Tidak sering"],["J","Jari","Bagian tangan"],["J","Jatuh","Turun ke bawah"],["J","Jauh","Tidak dekat"],["J","Jawab","Memberi jawaban"],["J","Jelas","Terang dan mudah dipahami"],["J","Jelek","Tidak bagus"],["J","Jemput","Mendatangi untuk membawa"],["J","Jenuh","Bosan"],["J","Jujur","Tidak berbohong"],
+["K","Kabar","Berita"],["K","Kaca","Bahan bening"],["K","Kaget","Terkejut"],["K","Kain","Bahan pakaian"],["K","Kakak","Saudara lebih tua"],["K","Kalah","Tidak menang"],["K","Kalau","Jika"],["K","Kamar","Ruang dalam rumah"],["K","Kamu","Kata ganti orang kedua"],["K","Kanan","Arah tangan kanan"],["K","Kantor","Tempat bekerja"],["K","Kapan","Kata tanya waktu"],["K","Karena","Kata penghubung sebab"],["K","Kasih","Memberi atau cinta"],["K","Kata","Satuan bahasa"],["K","Kawan","Teman"],["K","Kayu","Bagian batang pohon"],["K","Kecil","Tidak besar"],["K","Keluar","Bergerak ke luar"],["K","Kembali","Pulang atau balik"],["K","Kemarin","Hari sebelum hari ini"],["K","Kenal","Mengetahui seseorang"],["K","Kenapa","Mengapa"],["K","Keras","Tidak lunak"],["K","Kerja","Melakukan pekerjaan"],["K","Kering","Tidak basah"],["K","Kertas","Bahan untuk menulis"],["K","Kita","Kata ganti orang pertama jamak"],["K","Kucing","Hewan peliharaan"],["K","Kuat","Tidak mudah patah"],
+["L","Lagi","Sekali lagi"],["L","Lagu","Nyanyian"],["L","Lahir","Keluar dari kandungan"],["L","Lain","Berbeda"],["L","Laki-laki","Pria"],["L","Lama","Panjang waktunya"],["L","Langit","Ruang di atas bumi"],["L","Langkah","Gerakan kaki"],["L","Lapar","Ingin makan"],["L","Lari","Bergerak cepat dengan kaki"],["L","Laut","Perairan luas"],["L","Lebar","Tidak sempit"],["L","Lebih","Melebihi jumlah"],["L","Lembut","Tidak kasar"],["L","Lepas","Bebas dari ikatan"],["L","Lihat","Menggunakan mata"],["L","Lima","Angka 5"],["L","Lupa","Tidak ingat"],
+["M","Mahal","Berharga tinggi"],["M","Main","Melakukan permainan"],["M","Maju","Bergerak ke depan"],["M","Makan","Memasukkan makanan ke mulut"],["M","Malam","Waktu setelah petang"],["M","Malu","Merasa segan"],["M","Mampu","Sanggup"],["M","Mana","Kata tanya tempat"],["M","Manis","Rasa seperti gula"],["M","Manusia","Makhluk hidup berakal"],["M","Marah","Merasa tidak senang"],["M","Masa","Waktu atau zaman"],["M","Masak","Memasak atau matang"],["M","Masalah","Persoalan"],["M","Masih","Belum selesai atau tetap"],["M","Masuk","Bergerak ke dalam"],["M","Mata","Organ penglihatan"],["M","Matang","Sudah masak"],["M","Mati","Tidak hidup"],["M","Membaca","Melihat dan memahami tulisan"],["M","Membantu","Memberi pertolongan"],["M","Memilih","Menentukan pilihan"],["M","Menang","Mendapat kemenangan"],["M","Mencari","Berusaha menemukan"],["M","Menunggu","Berdiam sampai sesuatu datang"],["M","Merah","Warna darah"],["M","Mereka","Kata ganti orang ketiga jamak"],["M","Mimpi","Pengalaman saat tidur"],["M","Minum","Memasukkan cairan ke mulut"],["M","Mudah","Tidak sulit"],["M","Mungkin","Belum pasti"],
+["N","Nama","Sebutan seseorang"],["N","Namun","Akan tetapi"],["N","Nanti","Waktu yang akan datang"],["N","Nasib","Keadaan kehidupan"],["N","Nasihat","Petunjuk yang baik"],["N","Negara","Wilayah berdaulat"],["N","Nenek","Orang tua dari ayah atau ibu"],["N","Nilai","Angka atau harga"],["N","Niat","Maksud dalam hati"],["N","Nikah","Ikatan perkawinan"],["N","Nomor","Angka penanda"],["N","Normal","Sesuai keadaan umum"],["N","Nyaman","Enak dan tenteram"],
+["O","Obat","Bahan untuk mengatasi penyakit"],["O","Obrolan","Percakapan"],["O","Ojek","Kendaraan sewaan"],["O","Oleh-oleh","Buah tangan"],["O","Ombak","Gelombang air laut"],["O","Omong","Bicara"],["O","Orang","Manusia"],["O","Organ","Bagian tubuh"],["O","Otak","Organ untuk berpikir"],
+["P","Pagi","Waktu awal hari"],["P","Pahit","Rasa tidak manis"],["P","Pakai","Menggunakan sesuatu"],["P","Pakaian","Barang untuk menutup tubuh"],["P","Panas","Bersuhu tinggi"],["P","Panjang","Tidak pendek"],["P","Pantai","Tepi laut"],["P","Pasar","Tempat jual beli"],["P","Pasir","Butiran halus"],["P","Pasti","Sudah tentu"],["P","Patah","Putus atau rusak"],["P","Pedas","Rasa cabai"],["P","Pegang","Menggenggam"],["P","Pelan","Tidak cepat"],["P","Pelangi","Busur warna di langit"],["P","Penuh","Tidak kosong"],["P","Perasaan","Keadaan batin"],["P","Perempuan","Wanita"],["P","Pergi","Berangkat ke tempat lain"],["P","Pintar","Pandai"],["P","Pohon","Tumbuhan besar"],["P","Pulang","Kembali ke rumah"],["P","Putih","Warna kapas"],
+["Q","Qada","Ketetapan"],["Q","Qadar","Takdir"],["Q","Qari","Pembaca Al-Qur'an"],["Q","Qasidah","Nyanyian pujian"],["Q","Qiblat","Arah salat"],["Q","Qurban","Penyembelihan hewan ibadah"],
+["R","Rabu","Hari keempat dalam pekan kerja"],["R","Ragu","Tidak yakin"],["R","Raja","Pemimpin kerajaan"],["R","Rajin","Tekun"],["R","Rakyat","Masyarakat suatu negara"],["R","Ramah","Baik dan menyenangkan"],["R","Rambut","Bulu di kepala"],["R","Rasa","Indra pengecap atau perasaan"],["R","Rata","Tidak bergelombang"],["R","Rawat","Memelihara"],["R","Rebah","Berbaring"],["R","Rendah","Tidak tinggi"],["R","Rindu","Ingin bertemu"],["R","Ringan","Tidak berat"],["R","Rumah","Tempat tinggal"],["R","Rusa","Hewan bertanduk"],
+["S","Saat","Waktu"],["S","Sabar","Mampu menahan diri"],["S","Sakit","Tidak sehat"],["S","Salam","Ucapan hormat"],["S","Salah","Tidak benar"],["S","Sama","Serupa"],["S","Sampai","Tiba di tujuan"],["S","Sangat","Amat"],["S","Satu","Angka 1"],["S","Sayang","Kasih atau cinta"],["S","Saya","Kata ganti orang pertama"],["S","Sayur","Tumbuhan untuk makanan"],["S","Sedih","Merasa duka"],["S","Sedikit","Tidak banyak"],["S","Sekarang","Waktu saat ini"],["S","Sekolah","Tempat belajar"],["S","Selalu","Setiap waktu"],["S","Selamat","Terhindar dari bahaya"],["S","Semangat","Dorongan dalam diri"],["S","Semua","Seluruhnya"],["S","Sendiri","Tidak bersama orang lain"],["S","Senang","Gembira"],["S","Sepatu","Alas kaki"],["S","Sering","Kerap kali"],["S","Setelah","Sesudah"],["S","Siang","Waktu tengah hari"],["S","Simpan","Menaruh untuk nanti"],["S","Sini","Tempat dekat pembicara"],["S","Suara","Bunyi"],["S","Sudah","Telah selesai"],["S","Suka","Senang terhadap sesuatu"],["S","Sulit","Tidak mudah"],
+["T","Tahu","Mengerti atau makanan kedelai"],["T","Tahun","Masa dua belas bulan"],["T","Takut","Merasa gentar"],["T","Taman","Tempat tanaman"],["T","Tambah","Menjadikan lebih banyak"],["T","Tangan","Anggota tubuh untuk memegang"],["T","Tanpa","Tidak dengan"],["T","Tanya","Meminta keterangan"],["T","Tarik","Menghela ke arah sendiri"],["T","Tebal","Tidak tipis"],["T","Tegak","Berdiri lurus"],["T","Telah","Sudah"],["T","Teman","Kawan"],["T","Tempat","Lokasi"],["T","Tengah","Bagian di antara"],["T","Terang","Bercahaya"],["T","Terima","Mendapatkan sesuatu"],["T","Terus","Berlanjut"],["T","Tetap","Tidak berubah"],["T","Tidak","Kata penyangkalan"],["T","Tidur","Beristirahat dengan mata terpejam"],["T","Tiga","Angka 3"],["T","Tinggi","Jauh dari bawah"],["T","Tua","Sudah berumur"],["T","Tujuh","Angka 7"],["T","Tulang","Bagian rangka tubuh"],["T","Tumbuh","Menjadi besar"],["T","Tunggu","Menanti"],["T","Turun","Bergerak ke bawah"],
+["U","Uang","Alat pembayaran"],["U","Ubah","Menjadikan berbeda"],["U","Ucap","Mengeluarkan kata"],["U","Udara","Campuran gas di atmosfer"],["U","Ujung","Bagian paling akhir"],["U","Ukur","Menentukan ukuran"],["U","Ular","Hewan melata"],["U","Umum","Berlaku untuk banyak orang"],["U","Umur","Usia"],["U","Undang","Memanggil untuk datang"],["U","Unik","Memiliki ciri khas"],["U","Untung","Keadaan beruntung"],["U","Untuk","Ditujukan kepada"],["U","Usaha","Kegiatan atau upaya"],["U","Utama","Paling penting"],
+["V","Valid","Sah atau benar"],["V","Variasi","Bentuk yang berbeda-beda"],["V","Vegetasi","Kehidupan tumbuhan"],["V","Ventilasi","Jalan keluar masuk udara"],["V","Verbal","Berkaitan dengan kata-kata"],["V","Versi","Bentuk atau edisi"],["V","Video","Rekaman gambar bergerak"],["V","Virus","Agen penyebab infeksi"],["V","Vitamin","Zat gizi"],
+["W","Wadah","Tempat menaruh sesuatu"],["W","Wajah","Rupa muka"],["W","Wajar","Sesuai keadaan"],["W","Waktu","Masa atau saat"],["W","Wali","Orang yang mewakili"],["W","Warna","Rupa cahaya"],["W","Wangi","Harum"],["W","Wanita","Perempuan dewasa"],["W","Warga","Anggota masyarakat"],["W","Warisan","Peninggalan"],["W","Warung","Tempat berjualan"],["W","Waspada","Berhati-hati"],["W","Wilayah","Daerah"],["W","Wisata","Perjalanan rekreasi"],
+["X","Xenon","Unsur gas"],["X","Xilem","Jaringan pengangkut air tumbuhan"],["X","Xilofon","Alat musik pukul"],
+["Y","Yakin","Percaya sepenuhnya"],["Y","Yang","Kata penghubung atau penunjuk"],["Y","Yatim","Anak yang kehilangan ayah"],["Y","Yayasan","Badan hukum sosial"],["Y","Yodium","Unsur kimia"],["Y","Yuk","Kata ajakan"],
+["Z","Zakat","Kewajiban harta dalam Islam"],["Z","Zalim","Tidak adil"],["Z","Zaman","Masa atau waktu"],["Z","Zat","Bahan atau unsur"],["Z","Zebra","Hewan bergaris hitam putih"],["Z","Ziarah","Kunjungan ke tempat tertentu"],["Z","Zikir","Mengingat Tuhan"],["Z","Zona","Wilayah tertentu"]
 ];
+
 /* Padanan manual awal. Variasi tutur/ejaan ditampilkan bersama agar tidak menganggap satu bentuk berlaku untuk semua situasi. */
 const maduraMap={
 "Abadi":["langgeng / ta' abit","variasi ungkapan; konteks menentukan pilihan"],
@@ -480,83 +526,311 @@ const maduraMap={
 "Zaman":["jaman","variasi ejaan"],
 "Zat":["zat","serapan"]
 };
+
 let selectedWord="";
 let activeLetter="ALL";
 const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-function showPage(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
-function makeAlphabet(){const box=document.getElementById("alphabet");box.innerHTML="";const all=document.createElement("button");all.className="letter"+(activeLetter==="ALL"?" active":"");all.textContent="ALL";all.onclick=()=>selectLetter("ALL");box.appendChild(all);alphabet.forEach(l=>{const b=document.createElement("button");b.className="letter"+(activeLetter===l?" active":"");b.textContent=l;b.onclick=()=>selectLetter(l);box.appendChild(b)})}
-function selectLetter(l){activeLetter=l;document.getElementById("search").value="";makeAlphabet();render();closeDetail()}
-function render(){const q=document.getElementById("search").value.toLowerCase().trim();const found=data.filter(x=>(activeLetter==="ALL"||x[0]===activeLetter)&&x.join(" ").toLowerCase().includes(q));document.getElementById("wordTitle").textContent=q?"Hasil pencarian":activeLetter==="ALL"?"Semua Kosakata":"Huruf "+activeLetter;document.getElementById("count").textContent=found.length+" kata";const box=document.getElementById("words");box.innerHTML="";if(!found.length){box.innerHTML='<div class="empty">Kosakata tidak ditemukan.</div>';return}found.forEach(x=>{const b=document.createElement("button");b.className="word";b.innerHTML="<strong></strong><small></small><span class='tag'>LIHAT PADANAN MADURA →</span>";b.querySelector("strong").textContent=x[1];const pair=maduraMap[x[1]];b.querySelector("small").textContent=pair?pair[0]:"Padanan manual belum tersedia · buka untuk terjemahan";b.onclick=()=>detail(x);box.appendChild(b)})}
-function detail(x){selectedWord=x[1];document.getElementById("dword").textContent=x[1];document.getElementById("dmeaning").textContent=x[2];const pair=maduraMap[x[1]];document.getElementById("dmadura").textContent=pair?pair[0]:"Belum ada padanan manual untuk kata ini.";document.getElementById("dvariasi").textContent=pair?pair[1]:"Kata ini tetap dapat dicoba melalui terjemahan Google. Hasilnya perlu diperiksa karena dialek dan tingkat tutur berbeda.";document.getElementById("wordTranslateStatus").textContent=pair?"Padanan manual ditampilkan. Variasi dapat berbeda menurut daerah dan tingkat tutur.":"Belum ada padanan manual.";document.getElementById("detail").classList.add("show");document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"center"})}
-function translateSelectedWord(){if(!selectedWord)return;const input=document.getElementById("inputText"),source=document.getElementById("source"),target=document.getElementById("target");input.value=selectedWord;source.value="id";target.value="mad";document.getElementById("output").innerHTML="<strong>Hasil terjemahan</strong>Tekan Terjemahkan untuk melihat hasilnya.";document.getElementById("status").textContent="Kata "+selectedWord+" sudah dimasukkan otomatis. Tekan Terjemahkan.";const nav=document.querySelectorAll(".nav button")[3];showPage("translator",nav);input.focus();}
+
+function showPage(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function makeAlphabet(){
+const box=document.getElementById("alphabet");
+box.innerHTML="";
+const all=document.createElement("button");
+all.className="letter"+(activeLetter==="ALL"?" active":"");
+all.textContent="ALL";
+all.onclick=()=>selectLetter("ALL");
+box.appendChild(all);
+alphabet.forEach(l=>{
+const b=document.createElement("button");
+b.className="letter"+(activeLetter===l?" active":"");
+b.textContent=l;
+b.onclick=()=>selectLetter(l);
+box.appendChild(b);
+});
+}
+
+function selectLetter(l){
+activeLetter=l;
+document.getElementById("search").value="";
+makeAlphabet();
+render();
+closeDetail();
+}
+
+function render(){
+const q=document.getElementById("search").value.toLowerCase().trim();
+const found=data.filter(x=>(activeLetter==="ALL"||x[0]===activeLetter)&&x.join(" ").toLowerCase().includes(q));
+document.getElementById("wordTitle").textContent=q?"Hasil pencarian":activeLetter==="ALL"?"Semua Kosakata":"Huruf "+activeLetter;
+document.getElementById("count").textContent=found.length+" kata";
+const box=document.getElementById("words");
+box.innerHTML="";
+if(!found.length){box.innerHTML='<div class="empty">Kosakata tidak ditemukan.</div>';return}
+found.forEach(x=>{
+const b=document.createElement("button");
+b.className="word";
+b.innerHTML="<strong></strong><small></small><span class='tag'>LIHAT PADANAN MADURA →</span>";
+b.querySelector("strong").textContent=x[1];
+const pair=maduraMap[x[1]];
+b.querySelector("small").textContent=pair?pair[0]:"Padanan manual belum tersedia · buka untuk terjemahan";
+b.onclick=()=>detail(x);
+box.appendChild(b);
+});
+}
+
+function detail(x){
+selectedWord=x[1];
+document.getElementById("dword").textContent=x[1];
+document.getElementById("dmeaning").textContent=x[2];
+const pair=maduraMap[x[1]];
+document.getElementById("dmadura").textContent=pair?pair[0]:"Belum ada padanan manual untuk kata ini.";
+document.getElementById("dvariasi").textContent=pair?pair[1]:"Kata ini tetap dapat dicoba melalui terjemahan Google. Hasilnya perlu diperiksa karena dialek dan tingkat tutur berbeda.";
+document.getElementById("wordTranslateStatus").textContent=pair?"Padanan manual ditampilkan. Variasi dapat berbeda menurut daerah dan tingkat tutur.":"Belum ada padanan manual.";
+document.getElementById("detail").classList.add("show");
+document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function translateSelectedWord(){
+if(!selectedWord)return;
+const input=document.getElementById("inputText"),source=document.getElementById("source"),target=document.getElementById("target");
+input.value=selectedWord;
+source.value="id";
+target.value="mad";
+document.getElementById("output").innerHTML="<strong>Hasil terjemahan</strong>Tekan Terjemahkan untuk melihat hasilnya.";
+document.getElementById("status").textContent="Kata "+selectedWord+" sudah dimasukkan otomatis. Tekan Terjemahkan.";
+const nav=document.querySelectorAll(".nav button")[3];
+showPage("translator",nav);
+input.focus();
+}
+
 function closeDetail(){document.getElementById("detail").classList.remove("show")}
 document.getElementById("search").addEventListener("input",()=>{activeLetter="ALL";makeAlphabet();render()});
-function swapLanguage(){const a=document.getElementById("source"),b=document.getElementById("target"),v=a.value;a.value=b.value;b.value=v}
-function clearText(){document.getElementById("inputText").value="";document.getElementById("output").innerHTML="<strong>Hasil terjemahan</strong>Hasil terjemahan akan muncul di sini.";document.getElementById("status").textContent="Teks sudah dibersihkan."}
-async function translateText(){
- const input=document.getElementById("inputText").value.trim(),source=document.getElementById("source").value,target=document.getElementById("target").value;
- const status=document.getElementById("status"),output=document.getElementById("output"),btn=document.getElementById("translateBtn");
- if(!input){status.textContent="Masukkan kata atau kalimat terlebih dahulu.";return}
- if(source===target){status.textContent="Pilih dua bahasa yang berbeda.";return}
- btn.disabled=true;btn.textContent="Menerjemahkan...";status.innerHTML='<span class="spin"></span>Menghubungi Google Translate...';output.innerHTML="<strong>Hasil terjemahan</strong>Sedang menerjemahkan...";
- try{
-  const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl="+encodeURIComponent(source)+"&tl="+encodeURIComponent(target)+"&dt=t&q="+encodeURIComponent(input);
-  const response=await fetch(url,{method:"GET"});
-  if(!response.ok)throw new Error("Layanan Google tidak merespons (HTTP "+response.status+").");
-  const data=await response.json();
-  const result=Array.isArray(data[0])?data[0].map(part=>part[0]||"").join(""):"";
-  if(!result.trim())throw new Error("Google tidak mengembalikan hasil. Coba kalimat lain.");
-  output.innerHTML="<strong>Hasil terjemahan</strong>";
-  const resultText=document.createElement("div");resultText.textContent=result;output.appendChild(resultText);
-  status.textContent="Terjemahan selesai. Periksa kembali pilihan kata dan dialek Madura.";
- }catch(err){
-  output.innerHTML="<strong>Terjemahan gagal</strong>";
-  const msg=document.createElement("div");msg.textContent=err.message+" Jika dibuka dari preview editor, coba jalankan file melalui browser atau hosting HTTPS.";output.appendChild(msg);
-  status.textContent="Tidak berhasil mengakses layanan. Periksa koneksi internet dan coba lagi.";
- }finally{btn.disabled=false;btn.textContent="Terjemahkan"}
+
+function swapLanguage(){
+const a=document.getElementById("source"),b=document.getElementById("target"),v=a.value;
+a.value=b.value;
+b.value=v;
 }
-async function copyResult(){const out=document.getElementById("output").innerText.replace("Hasil terjemahan","").trim();if(!out||out.includes("Sedang menerjemahkan"))return;try{await navigator.clipboard.writeText(out);document.getElementById("status").textContent="Hasil berhasil disalin."}catch(e){document.getElementById("status").textContent="Browser tidak mengizinkan salin otomatis. Tekan lama hasil lalu salin."}}
+
+function clearText(){
+document.getElementById("inputText").value="";
+document.getElementById("output").innerHTML="<strong>Hasil terjemahan</strong>Hasil terjemahan akan muncul di sini.";
+document.getElementById("status").textContent="Teks sudah dibersihkan.";
+}
+
+async function translateText(){
+const input=document.getElementById("inputText").value.trim(),source=document.getElementById("source").value,target=document.getElementById("target").value;
+const status=document.getElementById("status"),output=document.getElementById("output"),btn=document.getElementById("translateBtn");
+if(!input){status.textContent="Masukkan kata atau kalimat terlebih dahulu.";return}
+if(source===target){status.textContent="Pilih dua bahasa yang berbeda.";return}
+btn.disabled=true;
+btn.textContent="Menerjemahkan...";
+status.innerHTML='<span class="spin"></span>Menghubungi Google Translate...';
+output.innerHTML="<strong>Hasil terjemahan</strong>Sedang menerjemahkan...";
+try{
+const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl="+encodeURIComponent(source)+"&tl="+encodeURIComponent(target)+"&dt=t&q="+encodeURIComponent(input);
+const response=await fetch(url,{method:"GET"});
+if(!response.ok)throw new Error("Layanan Google tidak merespons (HTTP "+response.status+").");
+const resultData=await response.json();
+const result=Array.isArray(resultData[0])?resultData[0].map(part=>part[0]||"").join(""):"";
+if(!result.trim())throw new Error("Google tidak mengembalikan hasil. Coba kalimat lain.");
+output.innerHTML="<strong>Hasil terjemahan</strong>";
+const resultText=document.createElement("div");
+resultText.textContent=result;
+output.appendChild(resultText);
+status.textContent="Terjemahan selesai. Periksa kembali pilihan kata dan dialek Madura.";
+}catch(err){
+output.innerHTML="<strong>Terjemahan gagal</strong>";
+const msg=document.createElement("div");
+msg.textContent=err.message+" Jika dibuka dari preview editor, coba jalankan file melalui browser atau hosting HTTPS.";
+output.appendChild(msg);
+status.textContent="Tidak berhasil mengakses layanan. Periksa koneksi internet dan coba lagi.";
+}finally{
+btn.disabled=false;
+btn.textContent="Terjemahkan";
+}
+}
+
+async function copyResult(){
+const out=document.getElementById("output").innerText.replace("Hasil terjemahan","").trim();
+if(!out||out.includes("Sedang menerjemahkan"))return;
+try{
+await navigator.clipboard.writeText(out);
+document.getElementById("status").textContent="Hasil berhasil disalin.";
+}catch(e){
+document.getElementById("status").textContent="Browser tidak mengizinkan salin otomatis. Tekan lama hasil lalu salin.";
+}
+}
+
+/* Sertifikat digital landscape 3:2 */
 const certificateVisitDate = new Date();
 const certificateVisitDateText = new Intl.DateTimeFormat('id-ID', {day:'numeric', month:'long', year:'numeric'}).format(certificateVisitDate);
+
 function generateCertificate(){
- const input=document.getElementById('certName');
- const name=input.value.trim().replace(/\s+/g,' ');
- const status=document.getElementById('certStatus');
- if(!name){status.textContent='Isi nama kamu terlebih dahulu ya.';input.focus();return}
- const canvas=document.getElementById('certificateCanvas');
- const ctx=canvas.getContext('2d');
- const w=canvas.width,h=canvas.height;
- // Background and layered paper texture
- const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#171629');bg.addColorStop(.52,'#24213b');bg.addColorStop(1,'#111b2b');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
- const glow=ctx.createRadialGradient(600,330,20,600,330,800);glow.addColorStop(0,'rgba(199,183,237,.22)');glow.addColorStop(1,'rgba(199,183,237,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
- // Double ornamental frame
- ctx.strokeStyle='#c7b7ed';ctx.lineWidth=5;ctx.strokeRect(48,48,w-96,h-96);
- ctx.strokeStyle='rgba(238,228,255,.48)';ctx.lineWidth=2;ctx.strokeRect(68,68,w-136,h-136);
- // Corner ornaments
- function corner(x,y,sx,sy){ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);ctx.strokeStyle='#d7c8f5';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,105);ctx.quadraticCurveTo(0,0,105,0);ctx.stroke();ctx.beginPath();ctx.moveTo(20,75);ctx.quadraticCurveTo(20,20,75,20);ctx.stroke();ctx.fillStyle='#d7c8f5';ctx.beginPath();ctx.arc(14,14,7,0,Math.PI*2);ctx.fill();ctx.restore()}
- corner(85,85,1,1);corner(w-85,85,-1,1);corner(85,h-85,1,-1);corner(w-85,h-85,-1,-1);
- ctx.textAlign='center';ctx.fillStyle='#d9cafa';ctx.font='700 30px Georgia';ctx.fillText('✦  KAMUS MADURA BY AMEL  ✦',w/2,230);
- ctx.fillStyle='#aaa4c2';ctx.font='22px Arial';ctx.letterSpacing='7px';ctx.fillText('BASA MADHURÂ · LANGUAGE APPRECIATION',w/2,282);ctx.letterSpacing='0px';
- // Divider ornament
- ctx.strokeStyle='rgba(215,200,245,.65)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(230,355);ctx.lineTo(970,355);ctx.stroke();ctx.fillStyle='#d9cafa';ctx.font='34px Georgia';ctx.fillText('✧',w/2,367);
- ctx.fillStyle='#f7f1ff';ctx.font='700 76px Georgia';ctx.fillText('SERTIFIKAT',w/2,510);
- ctx.fillStyle='#c7b7ed';ctx.font='italic 36px Georgia';ctx.fillText('Apresiasi Pembelajar',w/2,575);
- ctx.fillStyle='#c3bfd0';ctx.font='27px Arial';ctx.fillText('Diberikan dengan apresiasi kepada:',w/2,700);
- // Fit long names into available width
- let fs=66;ctx.font='700 '+fs+'px Georgia';while(ctx.measureText(name).width>930&&fs>38){fs-=2;ctx.font='700 '+fs+'px Georgia'}
- ctx.fillStyle='#f2eaff';ctx.fillText(name,w/2,835);
- ctx.strokeStyle='#c7b7ed';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(190,885);ctx.lineTo(1010,885);ctx.stroke();
- ctx.fillStyle='#d0cada';ctx.font='27px Arial';ctx.fillText('Atas partisipasi dan ketertarikan dalam mengenal',w/2,1010);ctx.fillText('kosakata serta ungkapan Bahasa Madura.',w/2,1060);
- ctx.fillStyle='#b9afcf';ctx.font='italic 25px Georgia';ctx.fillText('Terus belajar, lestarikan bahasa dan budaya.',w/2,1155);
- // Seal
- const sx=w/2,sy=1300;ctx.beginPath();ctx.arc(sx,sy,74,0,Math.PI*2);ctx.fillStyle='rgba(199,183,237,.12)';ctx.fill();ctx.strokeStyle='#c7b7ed';ctx.lineWidth=4;ctx.stroke();ctx.beginPath();ctx.arc(sx,sy,59,0,Math.PI*2);ctx.strokeStyle='rgba(215,200,245,.65)';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#e6dafa';ctx.font='52px Georgia';ctx.fillText('✦',sx,1318);
- ctx.fillStyle='#d8d0e8';ctx.font='22px Arial';ctx.fillText('KAMUS MADURA BY AMEL',w/2,1430);
- ctx.fillStyle='#c7b7ed';ctx.font='20px Arial';ctx.fillText('Dikunjungi pada: '+certificateVisitDateText,w/2,1470);
- ctx.fillStyle='#9e98b2';ctx.font='18px Arial';ctx.fillText('Sertifikat apresiasi digital · Bukan dokumen resmi',w/2,1510);
- document.getElementById('certPreviewWrap').classList.add('show');document.getElementById('certDownload').disabled=false;
- status.textContent='Sertifikat untuk '+name+' berhasil dibuat. Kamu bisa mengunduhnya sebagai gambar PNG.';
+const input=document.getElementById('certName');
+const name=input.value.trim().replace(/\s+/g,' ').toLocaleUpperCase('id-ID');
+const status=document.getElementById('certStatus');
+if(!name){status.textContent='Isi nama kamu terlebih dahulu ya.';input.focus();return}
+
+const canvas=document.getElementById('certificateCanvas');
+const ctx=canvas.getContext('2d');
+const w=canvas.width,h=canvas.height;
+
+/* Latar ungu-hitam */
+const bg=ctx.createLinearGradient(0,0,w,h);
+bg.addColorStop(0,'#100d19');
+bg.addColorStop(.48,'#211438');
+bg.addColorStop(1,'#09090f');
+ctx.fillStyle=bg;
+ctx.fillRect(0,0,w,h);
+
+const glow=ctx.createRadialGradient(900,400,30,900,400,900);
+glow.addColorStop(0,'rgba(139,91,190,.28)');
+glow.addColorStop(1,'rgba(139,91,190,0)');
+ctx.fillStyle=glow;
+ctx.fillRect(0,0,w,h);
+
+/* Bingkai ganda */
+ctx.strokeStyle='#a98ad8';
+ctx.lineWidth=6;
+ctx.strokeRect(42,42,w-84,h-84);
+ctx.strokeStyle='rgba(224,204,255,.55)';
+ctx.lineWidth=2;
+ctx.strokeRect(64,64,w-128,h-128);
+
+/* Ornamen sudut */
+function corner(x,y,sx,sy){
+ctx.save();
+ctx.translate(x,y);
+ctx.scale(sx,sy);
+ctx.strokeStyle='#c9a9f2';
+ctx.lineWidth=5;
+ctx.beginPath();
+ctx.moveTo(0,95);
+ctx.quadraticCurveTo(0,0,95,0);
+ctx.stroke();
+ctx.beginPath();
+ctx.moveTo(18,68);
+ctx.quadraticCurveTo(18,18,68,18);
+ctx.stroke();
+ctx.fillStyle='#d8c0fa';
+ctx.beginPath();
+ctx.arc(12,12,7,0,Math.PI*2);
+ctx.fill();
+ctx.restore();
 }
-function downloadCertificate(){const canvas=document.getElementById('certificateCanvas');if(!canvas)return;const name=(document.getElementById('certName').value.trim()||'nama').replace(/[^a-z0-9_-]+/gi,'_');const link=document.createElement('a');link.download='sertifikat-kamus-madura-'+name+'.png';link.href=canvas.toDataURL('image/png');link.click()}
+corner(82,82,1,1);
+corner(w-82,82,-1,1);
+corner(82,h-82,1,-1);
+corner(w-82,h-82,-1,-1);
+
+ctx.textAlign='center';
+ctx.fillStyle='#d9c3fa';
+ctx.font='700 34px Georgia';
+ctx.fillText('✦  KAMUS MADURA BY AMEL  ✦',w/2,175);
+
+ctx.fillStyle='#aaa0bc';
+ctx.font='22px Arial';
+ctx.letterSpacing='6px';
+ctx.fillText('BASA MADHURÂ · LANGUAGE APPRECIATION',w/2,225);
+ctx.letterSpacing='0px';
+
+/* Garis hias */
+ctx.strokeStyle='rgba(215,190,250,.65)';
+ctx.lineWidth=2;
+ctx.beginPath();
+ctx.moveTo(350,275);
+ctx.lineTo(1450,275);
+ctx.stroke();
+ctx.fillStyle='#d9cafa';
+ctx.font='32px Georgia';
+ctx.fillText('✧',w/2,286);
+
+ctx.fillStyle='#f7f0ff';
+ctx.font='700 88px Georgia';
+ctx.fillText('SERTIFIKAT',w/2,405);
+
+ctx.fillStyle='#c7a8f0';
+ctx.font='italic 38px Georgia';
+ctx.fillText('Apresiasi Pembelajar',w/2,465);
+
+ctx.fillStyle='#d1c7df';
+ctx.font='28px Arial';
+ctx.fillText('Diberikan dengan apresiasi kepada:',w/2,565);
+
+/* Nama otomatis kapital dan menyesuaikan panjang */
+let fs=76;
+ctx.font='700 '+fs+'px Georgia';
+while(ctx.measureText(name).width>1300&&fs>38){
+fs-=2;
+ctx.font='700 '+fs+'px Georgia';
+}
+ctx.fillStyle='#fff7ff';
+ctx.fillText(name,w/2,675);
+
+ctx.strokeStyle='#a98ad8';
+ctx.lineWidth=3;
+ctx.beginPath();
+ctx.moveTo(390,720);
+ctx.lineTo(1410,720);
+ctx.stroke();
+
+ctx.fillStyle='#d0cada';
+ctx.font='25px Arial';
+ctx.fillText('Atas partisipasi dan ketertarikan dalam mengenal',w/2,805);
+ctx.fillText('kosakata serta ungkapan Bahasa Madura.',w/2,850);
+
+ctx.fillStyle='#c4b3d8';
+ctx.font='italic 25px Georgia';
+ctx.fillText('Terus belajar, lestarikan bahasa dan budaya.',w/2,925);
+
+/* Segel sertifikat */
+const sx=w/2,sy=1010;
+ctx.beginPath();
+ctx.arc(sx,sy,54,0,Math.PI*2);
+ctx.fillStyle='rgba(169,138,216,.13)';
+ctx.fill();
+ctx.strokeStyle='#b99ae3';
+ctx.lineWidth=4;
+ctx.stroke();
+ctx.beginPath();
+ctx.arc(sx,sy,42,0,Math.PI*2);
+ctx.strokeStyle='rgba(215,200,245,.65)';
+ctx.lineWidth=2;
+ctx.stroke();
+ctx.fillStyle='#e6dafa';
+ctx.font='43px Georgia';
+ctx.fillText('✦',sx,1025);
+
+ctx.fillStyle='#d8d0e8';
+ctx.font='19px Arial';
+ctx.fillText('KAMUS MADURA BY AMEL',w/2,1110);
+
+ctx.fillStyle='#c7b7ed';
+ctx.font='18px Arial';
+ctx.fillText('Dibuat pada: '+certificateVisitDateText,w/2,1140);
+
+document.getElementById('certPreviewWrap').classList.add('show');
+document.getElementById('certDownload').disabled=false;
+status.textContent='Sertifikat untuk '+name+' berhasil dibuat. Kamu bisa mengunduhnya sebagai gambar PNG.';
+}
+
+function downloadCertificate(){
+const canvas=document.getElementById('certificateCanvas');
+if(!canvas)return;
+const name=(document.getElementById('certName').value.trim()||'nama').replace(/[^a-z0-9_-]+/gi,'_');
+const link=document.createElement('a');
+link.download='sertifikat-kamus-madura-'+name+'.png';
+link.href=canvas.toDataURL('image/png');
+link.click();
+}
+
 const dailyPhrases = [
 ["Halo / Hai","Halo","Salam pembuka; umum dipakai"],
 ["Apa kabar?","Dâ' remma kabârrâ?","Menanyakan kabar; ejaan tutur bisa berbeda"],
@@ -648,18 +922,110 @@ const dailyPhrases = [
 ["Nanti aku kabari","Sengko' ngabâri bâ'na lagghu'","Ungkapan memberi kabar; bentuk percakapan"],
 ["Sampai nanti","Katemo lagghu' / pole","Ucapan berpisah; variasi tutur"]
 ];
-function renderPhrases(){const q=(document.getElementById('phraseSearch')?.value||'').toLowerCase().trim();const box=document.getElementById('phraseGrid');box.innerHTML='';const rows=dailyPhrases.filter(x=>x.join(' ').toLowerCase().includes(q));rows.forEach(x=>{const b=document.createElement('button');b.className='phrase-card';b.innerHTML='<strong></strong><span class="madura"></span><small></small>';b.querySelector('strong').textContent=x[0];b.querySelector('.madura').textContent=x[1];b.querySelector('small').textContent=x[2]+' · KLIK UNTUK BUKA TRANSLATOR';b.onclick=()=>{selectedWord=x[0];document.getElementById('inputText').value=x[0];document.getElementById('source').value='id';document.getElementById('target').value='mad';document.getElementById('output').innerHTML='<strong>Hasil terjemahan</strong>Tekan Terjemahkan untuk mencoba versi mesin.';document.getElementById('status').textContent='Kalimat sudah dimasukkan. Tekan Terjemahkan.';showPage('translator',document.querySelectorAll('.nav button')[3]);};box.appendChild(b)});if(!rows.length)box.innerHTML='<div class="empty">Kalimat tidak ditemukan.</div>'}
+
+function renderPhrases(){
+const q=(document.getElementById('phraseSearch')?.value||'').toLowerCase().trim();
+const box=document.getElementById('phraseGrid');
+box.innerHTML='';
+const rows=dailyPhrases.filter(x=>x.join(' ').toLowerCase().includes(q));
+rows.forEach(x=>{
+const b=document.createElement('button');
+b.className='phrase-card';
+b.innerHTML='<strong></strong><span class="madura"></span><small></small>';
+b.querySelector('strong').textContent=x[0];
+b.querySelector('.madura').textContent=x[1];
+b.querySelector('small').textContent=x[2]+' · KLIK UNTUK BUKA TRANSLATOR';
+b.onclick=()=>{
+selectedWord=x[0];
+document.getElementById('inputText').value=x[0];
+document.getElementById('source').value='id';
+document.getElementById('target').value='mad';
+document.getElementById('output').innerHTML='<strong>Hasil terjemahan</strong>Tekan Terjemahkan untuk mencoba versi mesin.';
+document.getElementById('status').textContent='Kalimat sudah dimasukkan. Tekan Terjemahkan.';
+showPage('translator',document.querySelectorAll('.nav button')[3]);
+};
+box.appendChild(b);
+});
+if(!rows.length)box.innerHTML='<div class="empty">Kalimat tidak ditemukan.</div>';
+}
+
 const madUnits=['','sèttong','duwâ’','tello’','empa’','lèma’','ennem','pètto’','bâllu’','sanga’'];
-function madNumber(n){if(n===0)return 'ennol';if(n<=9)return madUnits[n];if(n===10)return 'sapolo';if(n<20){const teen=['','sabellâs','dubellâs','tellobellâs','empâ’bellâs','lemabellâs','nembellâs','pettobellâs','bellubellâs','sangabellâs'];return teen[n-10]}if(n===20)return 'dupolo';if(n===21)return 'saleko';if(n===25)return 'saghâmè’';if(n<30){const twenties=['','saleko','duwâ’ lekor','tello’ lekor','empâ’ lekor','saghâmè’','ennem lekor','pètto’ lekor','bâllu’ lekor','sanga’ lekor'];return twenties[n-20]}if(n<40)return 'tello polo'+(n%10?' '+madUnits[n%10]:'');if(n===40)return 'pa’ polo';if(n<50)return 'pa’ polo'+(n%10?' '+madUnits[n%10]:'');if(n===50)return 'saèket';if(n<60)return 'saèket'+(n%10?' '+madUnits[n%10]:'');if(n===60)return 'sabidhâk';if(n<70)return 'sabidhâk'+(n%10?' '+madUnits[n%10]:'');if(n<80)return 'pèttong polo'+(n%10?' '+madUnits[n%10]:'');if(n<90)return 'bâllung polo'+(n%10?' '+madUnits[n%10]:'');if(n<100)return 'sangang polo'+(n%10?' '+madUnits[n%10]:'');return 'saratos'}
+
+function madNumber(n){
+if(n===0)return 'ennol';
+if(n<=9)return madUnits[n];
+if(n===10)return 'sapolo';
+if(n<20){
+const teen=['','sabellâs','dubellâs','tellobellâs','empâ’bellâs','lemabellâs','nembellâs','pettobellâs','bellubellâs','sangabellâs'];
+return teen[n-10];
+}
+if(n===20)return 'dupolo';
+if(n===21)return 'saleko';
+if(n===25)return 'saghâmè’';
+if(n<30){
+const twenties=['','saleko','duwâ’ lekor','tello’ lekor','empâ’ lekor','saghâmè’','ennem lekor','pètto’ lekor','bâllu’ lekor','sanga’ lekor'];
+return twenties[n-20];
+}
+if(n<40)return 'tello polo'+(n%10?' '+madUnits[n%10]:'');
+if(n===40)return 'pa’ polo';
+if(n<50)return 'pa’ polo'+(n%10?' '+madUnits[n%10]:'');
+if(n===50)return 'saèket';
+if(n<60)return 'saèket'+(n%10?' '+madUnits[n%10]:'');
+if(n===60)return 'sabidhâk';
+if(n<70)return 'sabidhâk'+(n%10?' '+madUnits[n%10]:'');
+if(n<80)return 'pèttong polo'+(n%10?' '+madUnits[n%10]:'');
+if(n<90)return 'bâllung polo'+(n%10?' '+madUnits[n%10]:'');
+if(n<100)return 'sangang polo'+(n%10?' '+madUnits[n%10]:'');
+return 'saratos';
+}
+
 const largeNumbers=[[1000,'Seribu','saèbu'],[10000,'Sepuluh ribu','sapolo èbu']];
 let numberFilter='all';
-function renderNumbers(){const q=(document.getElementById('numberSearch')?.value||'').toLowerCase().trim();const box=document.getElementById('numberGrid');box.innerHTML='';let items=[];if(numberFilter!=='large'){for(let n=1;n<=100;n++){if(numberFilter==='special'&&![1,2,3,4,5,6,7,8,9,10,20,21,25,30,40,50,60,70,80,90,100].includes(n))continue;items.push([n,String(n),madNumber(n)])}}if(numberFilter!=='special'){largeNumbers.forEach(x=>items.push(x))}items.filter(x=>x.join(' ').toLowerCase().includes(q)).forEach(x=>{const el=document.createElement('div');el.className='number-card';el.innerHTML='<strong></strong><span class="madura"></span><small></small>';el.querySelector('strong').textContent=x[0].toLocaleString('id-ID')+' — '+x[1];el.querySelector('.madura').textContent=x[2];el.querySelector('small').textContent='Bahasa Madura';box.appendChild(el)});if(!box.children.length)box.innerHTML='<div class="empty">Angka tidak ditemukan.</div>'}
-function filterNumbers(mode,btn){numberFilter=mode;document.querySelectorAll('.number-toolbar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderNumbers()}
+
+function renderNumbers(){
+const q=(document.getElementById('numberSearch')?.value||'').toLowerCase().trim();
+const box=document.getElementById('numberGrid');
+box.innerHTML='';
+let items=[];
+if(numberFilter!=='large'){
+for(let n=1;n<=100;n++){
+if(numberFilter==='special'&&![1,2,3,4,5,6,7,8,9,10,20,21,25,30,40,50,60,70,80,90,100].includes(n))continue;
+items.push([n,String(n),madNumber(n)]);
+}
+}
+if(numberFilter!=='special'){largeNumbers.forEach(x=>items.push(x))}
+items.filter(x=>x.join(' ').toLowerCase().includes(q)).forEach(x=>{
+const el=document.createElement('div');
+el.className='number-card';
+el.innerHTML='<strong></strong><span class="madura"></span><small></small>';
+el.querySelector('strong').textContent=x[0].toLocaleString('id-ID')+' — '+x[1];
+el.querySelector('.madura').textContent=x[2];
+el.querySelector('small').textContent='Bahasa Madura';
+box.appendChild(el);
+});
+if(!box.children.length)box.innerHTML='<div class="empty">Angka tidak ditemukan.</div>';
+}
+
+function filterNumbers(mode,btn){
+numberFilter=mode;
+document.querySelectorAll('.number-toolbar button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+renderNumbers();
+}
+
 document.getElementById('phraseSearch').addEventListener('input',renderPhrases);
 document.getElementById('numberSearch').addEventListener('input',renderNumbers);
 
-makeAlphabet();render();renderPhrases();renderNumbers();closeDetail();
-function hideLoading(){const el=document.getElementById("loading");if(el)el.classList.add("hide")}
+makeAlphabet();
+render();
+renderPhrases();
+renderNumbers();
+closeDetail();
+
+function hideLoading(){
+const el=document.getElementById("loading");
+if(el)el.classList.add("hide");
+}
 setTimeout(hideLoading,3000);
 </script>
 </body>
